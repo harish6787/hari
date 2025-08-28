@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Loyalty Program Form</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background-color: #c7d2dd !important;
+        }
+
+        .navbar .navbar-brand {
+            color:  rgb(5, 7, 8) !important;
+        }
+
+        .wrapper {
+            display: flex;
+        }
+
+        .sidebar {
+            width: 220px;
+            background-color: #212529;
+            color: white;
+            padding-top: 60px;
+            position: fixed;
+            height: 100%;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+        }
+
+        .sidebar a i {
+            margin-right: 10px;
+        }
+
+        .sidebar a:hover {
+            background-color: #343a40;
+        }
+
+        .main-content {
+            margin-left: 220px;
+            padding: 80px 20px 20px 20px;
+            background-color: #f8f9fa;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        .form-container {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#"><i class="fas fa-gem"></i> Mall CRM - Loyalty Program</a>
+    </div>
+</nav>
+
+<div class="wrapper">
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <a href="/customers"><i class="fas fa-users"></i> Customers</a>
+        <a href="/stores"><i class="fas fa-store"></i> Stores</a>
+        <a href="/sales"><i class="fas fa-chart-line"></i> Sales</a>
+        <a href="/loyalty"><i class="fas fa-star"></i> Loyalty</a>
+        <a href="/feedback"><i class="fas fa-comments"></i> Feedback</a>
+        <a href="/events"><i class="fas fa-calendar-check"></i> Events</a>
+        <a href="/users"><i class="fas fa-user-cog"></i> Users</a>
+        <a href="/main"><i class="fas fa-home"></i> Home</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="form-container">
+            <h3 class="mb-4 text-center"
+                th:text="${loyalty.loyaltyCardNo == null} ? 'Add Loyalty Program' : 'Edit Loyalty Program'">
+            </h3>
+
+            <form th:action="@{/loyalty/save}" th:object="${loyalty}" method="post" class="row g-3">
+                <!-- Loyalty Card Number -->
+                <div class="col-md-6">
+                    <label for="loyaltyCardNo" class="form-label">Loyalty Card Number</label>
+                    <input type="text" th:field="*{loyaltyCardNo}" id="loyaltyCardNo" class="form-control" required>
+                </div>
+
+                <!-- Customer Selection -->
+                <div class="col-md-6">
+                    <label for="customer" class="form-label">Customer</label>
+                    <select th:field="*{customer.id}" id="customer" class="form-select" required>
+                        <option value="" disabled selected>-- Select Customer --</option>
+                        <option th:each="cust : ${customers}" th:value="${cust.id}" th:text="${cust.fullName}"></option>
+                    </select>
+                </div>
+
+                <!-- Points Earned -->
+                <div class="col-md-6">
+                    <label for="pointsEarned" class="form-label">Points Earned</label>
+                    <input type="number" th:field="*{pointsEarned}" id="pointsEarned" class="form-control" required>
+                </div>
+
+                <!-- Points Redeemed -->
+                <div class="col-md-6">
+                    <label for="pointsRedeemed" class="form-label">Points Redeemed</label>
+                    <input type="number" th:field="*{pointsRedeemed}" id="pointsRedeemed" class="form-control" required>
+                </div>
+
+                <!-- Save/Cancel Buttons -->
+                <div class="col-12 text-center mt-4">
+                    <button type="submit" class="btn btn-success px-4"><i class="fas fa-save"></i> Save</button>
+                    <a href="/loyalty" class="btn btn-secondary px-4"><i class="fas fa-times"></i> Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
